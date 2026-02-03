@@ -1,0 +1,67 @@
+{
+    "checkpoint_writer": {
+        "checkpoint_dir": "models/mappo",
+        "checkpoint_freq": 5,
+        "half_precision": true
+    },
+    "dataset": {
+        "cluster_threshold": 2,
+        "directory": "data/experiment_default_data_water",
+        "filter_secondaries": false,
+        "skip_tracker": false,
+        "test_events": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            100,
+            150,
+            200
+        ],
+        "test_files": {
+            "water100": "data/water_100_10k.npz",
+            "water150": "data/water_150_10k.npz",
+            "water200": "data/water_200_10k.npz"
+        },
+        "train_events": 50,
+        "train_file": "data/no_phantom_10k.npz"
+    },
+    "model": {
+        "actor_critic": {
+            "actor_critic": {
+                "act_size": 56,
+                "emb_size": 128,
+                "obs_size": 56,
+                "use_hard_softmax": false,
+                "has_stochastic_policy": true,
+                "share_critic_parameters": false
+            },
+            "value_network": {
+                "dim": 128,
+                "aggr": "none",
+                "gamma": null,
+                "is_state_action_value_function": false,
+                "is_twin_value_network": false
+            }
+        },
+        "embedding_net": null,
+        "model_dir": "models/mappo"
+    },
+    "run": {
+        "num_runs": 5,
+        "num_steps": 3000
+    },
+    "agent": {
+        "clip_p": 0.1,
+        "clip_v": 0.1,
+        "e_loss_scale": 1e-4,
+        "environments": 10,
+        "epochs": 8,
+        "gae_alpha": 0.33,
+        "gae_gamma": 0.99,
+        "gae_lambda": 0.95,
+        "lr": 2.5e-4,
+        "v_loss_scale": 1.0
+    }
+}

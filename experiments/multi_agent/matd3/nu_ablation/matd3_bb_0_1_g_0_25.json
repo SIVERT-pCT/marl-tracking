@@ -1,0 +1,70 @@
+{
+    "checkpoint_writer": {
+        "checkpoint_dir": "models/matd3_bb_0_1_g_0_25",
+        "checkpoint_freq": 5,
+        "half_precision": true
+    },
+    "dataset": {
+        "cluster_threshold": 2,
+        "directory": "data/experiment_default_data_water",
+        "filter_secondaries": false,
+        "skip_tracker": false,
+        "test_events": [
+            10,
+            20,
+            30,
+            40,
+            50,
+            100,
+            150,
+            200
+        ],
+        "test_files": {
+            "water100": "data/water_100_10k.npz",
+            "water150": "data/water_150_10k.npz",
+            "water200": "data/water_200_10k.npz"
+        },
+        "train_events": 50,
+        "train_file": "data/no_phantom_10k.npz"
+    },
+    "model": {
+        "actor_critic": {
+            "actor_critic": {
+                "act_size": 56,
+                "emb_size": 128,
+                "obs_size": 56,
+                "use_hard_softmax": false,
+                "has_stochastic_policy": false,
+                "share_critic_parameters": false
+            },
+            "value_network": {
+                "dim": 128,
+                "aggr": "mean",
+                "gamma": 0.25,
+                "is_state_action_value_function": true,
+                "is_twin_value_network": true
+            }
+        },
+        "embedding_net": null,
+        "model_dir": "models/matd3_bb_0_1_g_0_25"
+    },
+    "run": {
+        "num_runs": 5,
+        "num_steps": 3000
+    },
+    "agent": {
+        "batch_size": 64,
+        "update_freq": 1,
+        "embedding_type": "none",
+        "gamma": 0.99,
+        "lr": 0.00025,
+        "max_train_actions": 65,
+        "actor_loss_scale": 1.0,
+        "replay_buffer_size": 128,
+        "safety_layer": {
+            "lam": 1000,
+            "xi": 0.1
+        },
+        "tau_step": 100
+    }
+}
